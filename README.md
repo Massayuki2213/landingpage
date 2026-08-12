@@ -2,8 +2,10 @@
 
 Landing page de portfólio com design inspirado na Apple e interações refinadas
 (scroll suave, parallax, reveal, cards com tilt 3D e filtros animados).
-Construída com **Next.js + React + TailwindCSS + Framer Motion** e empacotada
-com **Docker** (app + nginx como reverse proxy).
+Construída com **Next.js + React + TailwindCSS + Framer Motion**, publicada
+como site estático no **GitHub Pages**.
+
+🔗 **No ar:** <https://massayuki2213.github.io/landingpage/>
 
 ---
 
@@ -15,12 +17,12 @@ com **Docker** (app + nginx como reverse proxy).
 - **Mural de projetos** com cards 3D que seguem o mouse (tilt + brilho),
   capa com parallax e entrada em cascata conforme você rola
 - **Filtros por categoria** com contagem e transição de pílula animada
-- **Seções numeradas** (01 → 04) e menu que destaca a seção atual
+- **Seções numeradas** (01 → 03) e menu que destaca a seção atual
 - **Seção "Como funciona"** com trilho que se preenche no scroll
 - **Scroll reveal** em cascata, título palavra a palavra e contadores animados
 - **Faixa de tecnologias** que acelera e inverte conforme o scroll
 - **Responsivo**, modo escuro nativo e respeito a `prefers-reduced-motion`
-- **Standalone build** → imagem Docker enxuta, rodando como usuário não-root
+- **Site estático** → sem servidor, sem custo, deploy automático a cada push
 
 ---
 
@@ -35,48 +37,57 @@ Acesse <http://localhost:3000>.
 
 Build de produção:
 
+Build de produção (gera a pasta `out/` com o site estático):
+
 ```bash
 npm run build
-npm start
 ```
 
 ---
 
-## 🐳 Rodando com Docker (orquestração completa)
+## 🚀 Publicação (GitHub Pages)
 
-Sobe a aplicação Next.js **e** o nginx (reverse proxy com gzip, cache de
-estáticos e cabeçalhos de segurança):
+O site é **estático** (`output: "export"` no `next.config.mjs`) e vai para o
+GitHub Pages automaticamente: todo push na `main` dispara
+`.github/workflows/deploy.yml`, que faz o build e publica.
+
+No ar em <https://massayuki2213.github.io/landingpage/>.
+
+> **Pré-requisito no repositório:** em *Settings → Pages*, o **Source** precisa
+> estar em **GitHub Actions** (e não em "Deploy from a branch" — nesse modo o
+> Pages serve o `README.md` em vez do site).
+
+Como o site vive no subcaminho `/landingpage/`, o workflow define
+`NEXT_BASE_PATH=/landingpage` no build. Sem isso, o CSS e o JS apontariam para
+a raiz do domínio e dariam 404. Localmente a variável não é definida, então
+`npm run dev` continua servindo na raiz.
+
+Trocou o nome do repositório? Ajuste `NEXT_BASE_PATH` no workflow.
+
+---
+
+## 🐳 Rodando com Docker
+
+Faz o build estático e serve com nginx (gzip, cache de estáticos e cabeçalhos
+de segurança) — útil para conferir o build de produção na sua máquina:
 
 ```bash
 docker compose up --build
 ```
 
-Acesse <http://localhost:8080>.
-
-Para rodar em segundo plano e depois parar:
+Acesse <http://localhost:8090>.
 
 ```bash
-docker compose up --build -d   # inicia
+docker compose up --build -d   # em segundo plano
 docker compose logs -f         # acompanha os logs
-docker compose down            # para e remove os containers
+docker compose down            # para e remove
 ```
 
-### Arquitetura dos containers
-
 ```
-  navegador ──▶ :8080  ┌─────────────┐      ┌──────────────────┐
-                       │   nginx     │ ───▶ │  web (Next.js)   │
-                       │ reverse     │      │  server.js :3000 │
-                       │ proxy + gzip│      └──────────────────┘
-                       └─────────────┘
-                         rede: mural-net
-```
-
-Quer servir só a aplicação, sem o nginx? Basta:
-
-```bash
-docker build -t mural .
-docker run -p 3000:3000 mural
+  navegador ──▶ :8090  ┌──────────────────────────┐
+                       │  nginx                   │
+                       │  serve out/ (estático)   │
+                       └──────────────────────────┘
 ```
 
 ---
@@ -136,20 +147,16 @@ Abra `data/projects.ts` e acrescente um item à lista:
 > A capa (`gradient`) aceita **qualquer valor CSS de background** — um
 > `linear-gradient`, uma cor sólida ou `url(...)` de uma imagem em `public/`.
 
-### Receber os leads do formulário
+### Contato
 
-O formulário da seção **Contato** envia para a rota `POST /api/contact`.
-Por padrão, o lead é gravado no log do container (`docker compose logs web`).
-Para encaminhar automaticamente, defina a variável de ambiente
-`CONTACT_WEBHOOK_URL` (já há um exemplo comentado no `docker-compose.yml`):
+O site é estático, então **não há formulário nem back-end**: o GitHub Pages só
+serve arquivos, não roda código. O contato acontece pelo e-mail em
+`site.email` — usado no botão do topo, no botão "Entrar em contato" do hero e
+na chamada do rodapé.
 
-```bash
-CONTACT_WEBHOOK_URL=https://discord.com/api/webhooks/...
-```
-
-Funciona com webhooks de Discord, Slack, Zapier, n8n, etc. Para enviar por
-e-mail, edite `app/api/contact/route.ts` e plugue seu provedor (Resend,
-SendGrid, SMTP...).
+Se um dia quiser o formulário de volta, as opções são hospedar num serviço que
+rode Node (Vercel, Netlify, Render) ou plugar um serviço de formulário externo
+(Formspree, Web3Forms) mantendo o site no Pages.
 
 ### Ajustar cores e animações
 
@@ -175,12 +182,12 @@ components/
   ProjectCard.tsx   # card com tilt 3D e capa em parallax
   Process.tsx       # "Como funciona" com trilho animado
   About.tsx         # bio + contadores
-  Contact.tsx       # formulário de leads
   SectionHeading.tsx# cabeçalho numerado reaproveitado nas seções
   Reveal.tsx        # scroll reveal (Reveal, Stagger, StaggerItem)
   RevealWords.tsx   # revelação palavra a palavra
   SmoothScroll.tsx  # Lenis
-  Footer.tsx / icons.tsx
+  Footer.tsx        # chamada de contato + redes
+  icons.tsx
 data/
   site.ts           # textos e config do site
   projects.ts       # projetos do mural

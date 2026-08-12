@@ -5,7 +5,6 @@ import Marquee from "@/components/Marquee";
 import Projects from "@/components/Projects";
 import Process from "@/components/Process";
 import About from "@/components/About";
-import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -16,11 +15,10 @@ export default function Home() {
       <main>
         <Hero />
         <Marquee />
-        {/* Seções numeradas na tela: 01 → 04 */}
+        {/* Seções numeradas na tela: 01 → 03 */}
         <Projects />
         <Process />
         <About />
-        <Contact />
       </main>
       <Footer />
       {/* Grão de filme por cima de tudo */}

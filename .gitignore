@@ -5,6 +5,7 @@
 
 # next.js
 /.next/
+# saída do build estático (output: "export") — publicada pelo Actions
 /out/
 next-env.d.ts
 

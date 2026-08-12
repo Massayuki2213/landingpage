@@ -1,0 +1,58 @@
+name: Deploy para o GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Permite disparar o deploy manualmente pela aba Actions.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Um deploy por vez; não cancela o que já está publicando.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build estático
+        env:
+          # O site é servido em https://<usuario>.github.io/landingpage/,
+          # então o build precisa gerar os caminhos com esse prefixo.
+          NEXT_BASE_PATH: /landingpage
+          NEXT_TELEMETRY_DISABLED: 1
+        run: npm run build
+
+      # Só faz diferença se um dia o Pages voltar ao modo "deploy from a
+      # branch", onde o Jekyll ignoraria a pasta _next/ por causa do "_".
+      - run: touch out/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

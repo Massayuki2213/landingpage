@@ -13,7 +13,6 @@ const links = [
   { label: "Projetos", id: "projetos" },
   { label: "Processo", id: "processo" },
   { label: "Sobre", id: "sobre" },
-  { label: "Contato", id: "contato" },
 ];
 
 export default function Navbar() {
@@ -96,8 +95,9 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
+          {/* Site estático: sem formulário, o contato é o e-mail direto. */}
           <a
-            href="#contato"
+            href={`mailto:${site.email}`}
             className="sheen hidden rounded-full bg-white px-4 py-2 text-sm font-medium text-ink-950 transition-transform hover:scale-[1.03] active:scale-95 sm:inline-flex"
           >
             Vamos conversar

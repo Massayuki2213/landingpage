@@ -109,7 +109,7 @@ export default function Hero() {
             <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
           </a>
           <a
-            href="#contato"
+            href={`mailto:${site.email}`}
             className="inline-flex items-center gap-2 rounded-full border border-white/15 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/5"
           >
             Entrar em contato

@@ -1,43 +1,27 @@
 # =============================================================
-#  Dockerfile multi-stage para a landing page (Next.js standalone)
-#  Imagem final enxuta, rodando como usuário sem privilégios.
+#  Dockerfile multi-stage para a landing page.
+#
+#  O projeto virou site estático (`output: "export"` no
+#  next.config.mjs), então não há mais servidor Node em produção:
+#  o build gera a pasta `out/` e o nginx serve esses arquivos.
 # =============================================================
 
-# ---- Etapa 1: dependências ----
-FROM node:20-alpine AS deps
+# ---- Etapa 1: build estático ----
+FROM node:20-alpine AS builder
 WORKDIR /app
 # libc6-compat ajuda algumas dependências nativas no Alpine.
 RUN apk add --no-cache libc6-compat
 COPY package.json package-lock.json* ./
 # Usa npm ci quando há lockfile (reprodutível); senão, npm install.
 RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
-
-# ---- Etapa 2: build ----
-FROM node:20-alpine AS builder
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+# Sem NEXT_BASE_PATH: a imagem serve na raiz (/), não em /landingpage.
 RUN npm run build
 
-# ---- Etapa 3: runner (produção) ----
-FROM node:20-alpine AS runner
-WORKDIR /app
-ENV NODE_ENV=production
-ENV NEXT_TELEMETRY_DISABLED=1
+# ---- Etapa 2: runner (nginx servindo os estáticos) ----
+FROM nginx:1.27-alpine AS runner
+COPY --from=builder /app/out /usr/share/nginx/html
+COPY nginx/nginx.conf /etc/nginx/conf.d/default.conf
 
-# Usuário não-root
-RUN addgroup --system --gid 1001 nodejs \
-  && adduser --system --uid 1001 nextjs
-
-# Artefatos do build standalone
-COPY --from=builder /app/public ./public
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-
-USER nextjs
-EXPOSE 3000
-ENV PORT=3000
-ENV HOSTNAME=0.0.0.0
-
-CMD ["node", "server.js"]
+EXPOSE 80
