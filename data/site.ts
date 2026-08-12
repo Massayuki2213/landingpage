@@ -11,7 +11,7 @@ export const site = {
   heroSubtitle:
     "Uma coleção viva do que eu construo — produtos digitais, experimentos e ideias que ganham forma. Desenhados com cuidado, do conceito ao pixel.",
   // Aparece no rodapé e na seção de contato.
-  email: "voce@exemplo.com",
+  email: "gmoraes806@gmail.com",
   location: "São Paulo, Brasil",
   socials: [
     { label: "GitHub", href: "https://github.com/Massayuki2213" },

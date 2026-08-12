@@ -10,7 +10,7 @@ export default function About() {
     <section id="sobre" className="border-b-4 border-ink bg-sand py-24 sm:py-32">
       <div className="container-x">
         <SectionHeading
-          index="03"
+          index="04"
           eyebrow="Sobre"
           title={
             <RevealWords

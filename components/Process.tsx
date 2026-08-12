@@ -26,7 +26,7 @@ export default function Process() {
     <section id="processo" className="border-b-4 border-ink py-24 sm:py-32">
       <div className="container-x">
         <SectionHeading
-          index="02"
+          index="03"
           eyebrow="Processo"
           title="Como funciona, do primeiro oi ao sistema no ar"
           description="Três etapas, sem mistério. Você sabe o que esperar e quando esperar."
