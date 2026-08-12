@@ -41,16 +41,7 @@ const config: Config = {
         ember: "#f6a06b", // laranja claro sobre fundo escuro
         slate: "#645c50", // divisória sobre fundo escuro
 
-        ink: {
-          DEFAULT: "#201e1d", // tinta e bordas
-          // Aliases temporários: os componentes ainda não migrados usam
-          // bg-ink-900/800 etc. Apontam todos para a tinta nova para o site
-          // não quebrar no meio da migração. Somem na última fase.
-          950: "#201e1d",
-          900: "#201e1d",
-          800: "#201e1d",
-          700: "#201e1d",
-        },
+        ink: "#201e1d", // tinta e bordas
       },
       borderWidth: {
         3: "3px",

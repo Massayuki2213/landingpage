@@ -2,16 +2,17 @@
 //  SEUS PROJETOS
 //
 //  Para adicionar/editar um projeto, basta alterar esta lista.
-//  - category: usada nos filtros do mural (qualquer texto serve).
-//  - gradient: cor de fundo da capa (qualquer valor CSS de background).
+//  - category: usada nos filtros do mural e no topo do card.
+//  - color: cor chapada da faixa do card. Use a paleta do tema
+//    (#c67139 terracota, #7a8a5e oliva, #ebddc5 areia, #201e1d tinta).
+//  - textColor: cor do texto sobre essa faixa — creme ou tinta.
+//  - impacto: o resultado concreto do projeto, em uma linha
+//    (ex.: "de 2 deploys por mês para 40 por semana"). Opcional:
+//    o card só mostra o bloco quando o campo existe.
 //  - tags: pequenas etiquetas exibidas no card.
 //  - github: link do repositório (botão "Código"). Omita se não tiver.
 //  - demo: link da versão ao vivo (botão "Ver demo"). Omita se não tiver.
 //  - featured: true deixa o card maior, em destaque no mural.
-//
-//  Dica: cada card mostra os botões "Código" e/ou "Ver demo" só quando
-//  o respectivo link existe. A venda em si acontece no formulário lá
-//  embaixo (seção Contato), que captura o interessado.
 // =============================================================
 
 export type Project = {
@@ -22,7 +23,12 @@ export type Project = {
   category: string;
   year: string;
   tags: string[];
-  gradient: string;
+  /** Cor chapada da faixa do card. */
+  color: string;
+  /** Cor do texto sobre a faixa. */
+  textColor: string;
+  /** Resultado concreto, em uma linha. */
+  impacto?: string;
   github?: string;
   demo?: string;
   featured?: boolean;
@@ -38,7 +44,10 @@ export const projects: Project[] = [
     category: "Web",
     year: "2025",
     tags: ["Spring Boot", "Java 21", "React 19", "PostgreSQL", "Docker"],
-    gradient: "linear-gradient(135deg, #0a84ff 0%, #5e5ce6 55%, #bf5af2 100%)",
+    color: "#c67139",
+    textColor: "#f5ead8",
+    // impacto: "preencher com um resultado concreto (ex.: tempo de fechamento
+    // de caixa, pedidos por dia, horas economizadas por semana)",
     github: "https://github.com/Massayuki2213/BeB-ERP",
     // sem demo pública — roda localmente via Docker
     featured: true,
@@ -52,7 +61,10 @@ export const projects: Project[] = [
     category: "Web",
     year: "2025",
     tags: ["React 19", "Spring Boot", "Keycloak", "PostgreSQL", "PWA"],
-    gradient: "linear-gradient(135deg, #34c759 0%, #06b6d4 100%)",
+    color: "#7a8a5e",
+    textColor: "#f5ead8",
+    // impacto: "preencher (ex.: pedidos digitados por semana, redução de erro
+    // de digitação, tempo do pedido chegar ao ERP)",
     // github: "https://github.com/Massayuki2213/..." (confirmar URL)
     // sem demo pública — roda localmente (HTTPS via Caddy)
   },
@@ -65,7 +77,10 @@ export const projects: Project[] = [
     category: "IA",
     year: "2025",
     tags: ["Python", "Claude AI", "IA de Visão", "Word .docx"],
-    gradient: "linear-gradient(135deg, #d97757 0%, #ff9f0a 100%)",
+    color: "#ebddc5",
+    textColor: "#201e1d",
+    // impacto: "preencher (ex.: horas de escrita de manual economizadas por
+    // módulo, número de telas documentadas)",
     // github: "https://github.com/Massayuki2213/..." (confirmar URL)
     // ferramenta de linha de comando — sem demo pública
   },

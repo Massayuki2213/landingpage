@@ -1,126 +1,71 @@
-"use client";
-
-import { useRef } from "react";
-import {
-  motion,
-  useMotionValue,
-  useMotionTemplate,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
 import type { Project } from "@/data/projects";
 import { ArrowUpRight, Github } from "./icons";
 
-const SPRING = { stiffness: 220, damping: 18, mass: 0.6 };
-
 /**
- * Card com inclinação 3D que segue o mouse (efeito tilt), brilho que
- * acompanha o cursor, capa com parallax no scroll e dois botões de
- * ação: "Código" (GitHub) e "Ver demo".
+ * Card brutalista: borda grossa, sombra dura e faixa de cor chapada no topo.
+ *
+ * O tilt 3D, o brilho que seguia o cursor e o parallax da capa saíram na
+ * migração — eram profundidade macia, o oposto do que este estilo pede.
+ * No lugar deles, o card "afunda" na própria sombra ao passar o mouse.
  */
-export default function ProjectCard({ project }: { project: Project }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  const rotateX = useSpring(useMotionValue(0), SPRING);
-  const rotateY = useSpring(useMotionValue(0), SPRING);
-  // Posição do brilho (em %) que segue o cursor.
-  const glowX = useMotionValue(50);
-  const glowY = useMotionValue(50);
-
-  // Parallax: a capa desliza mais devagar que o card durante o scroll.
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const coverY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
-
-  function handleMove(e: React.MouseEvent<HTMLDivElement>) {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    rotateY.set((px - 0.5) * 12);
-    rotateX.set((0.5 - py) * 12);
-    glowX.set(px * 100);
-    glowY.set(py * 100);
-  }
-
-  function handleLeave() {
-    rotateX.set(0);
-    rotateY.set(0);
-    glowX.set(50);
-    glowY.set(50);
-  }
-
-  const glow = useMotionTemplate`radial-gradient(420px circle at ${glowX}% ${glowY}%, rgba(255,255,255,0.12), transparent 45%)`;
+export default function ProjectCard({
+  project,
+  index,
+}: {
+  project: Project;
+  index: number;
+}) {
+  const numero = String(index + 1).padStart(2, "0");
 
   return (
-    <motion.div
-      ref={ref}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-      style={{ rotateX, rotateY, transformPerspective: 1000 }}
-      whileHover={{ scale: 1.012 }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink-800 ring-soft [transform-style:preserve-3d]"
-    >
-      {/* Capa com gradiente + parallax */}
-      <div className="relative h-56 w-full overflow-hidden md:h-64">
-        <motion.div
-          style={{ y: coverY, background: project.gradient }}
-          className="absolute -inset-y-[12%] inset-x-0"
-        />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.35),transparent_50%)] mix-blend-overlay" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink-800 via-transparent to-transparent opacity-80" />
-        <span
-          className="absolute left-5 top-5 select-none text-7xl font-bold uppercase tracking-tighter text-white/15 transition-transform duration-500 group-hover:scale-105"
-          style={{ transform: "translateZ(40px)" }}
-        >
-          {project.title.slice(0, 2)}
-        </span>
-        <span className="glass absolute right-5 top-5 rounded-full px-3 py-1 text-xs text-white/80">
-          {project.year}
-        </span>
+    <article className="press group flex h-full flex-col border-4 border-ink bg-bone shadow-brut-lg">
+      {/* Faixa de cor: categoria à esquerda, número à direita */}
+      <div
+        className="flex items-center justify-between gap-3 border-b-4 border-ink px-5 py-3"
+        style={{ background: project.color, color: project.textColor }}
+      >
+        <span className="label">{project.category}</span>
+        <span className="font-heading text-xl leading-none">{numero}</span>
       </div>
 
-      {/* Conteúdo */}
-      <div
-        className="flex flex-1 flex-col p-6"
-        style={{ transform: "translateZ(30px)" }}
-      >
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h3 className="text-xl font-semibold tracking-tight text-white">
-              {project.title}
-            </h3>
-            <p className="mt-1 text-sm text-white/50">{project.subtitle}</p>
-          </div>
-          <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/50">
-            {project.category}
-          </span>
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className="font-heading text-2xl leading-[1.05] sm:text-3xl">
+            {project.title}
+          </h3>
+          <span className="label shrink-0 text-rust">{project.year}</span>
         </div>
 
-        <p className="mt-4 text-sm leading-relaxed text-white/55">
-          {project.description}
-        </p>
+        <p className="mt-2 text-[15px] font-bold">{project.subtitle}</p>
+
+        <p className="mt-4 text-[15px] leading-[1.55]">{project.description}</p>
+
+        {/* Resultado concreto — só aparece quando o projeto tem o dado */}
+        {project.impacto && (
+          <p className="mt-5 border-l-4 border-clay pl-3 text-sm font-bold">
+            {project.impacto}
+          </p>
+        )}
 
         <div className="mt-5 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/60"
+              className="border-2 border-ink px-2.5 py-1 text-xs font-bold uppercase tracking-[0.06em]"
             >
               {tag}
             </span>
           ))}
         </div>
+      </div>
 
-        {/* Ações: Código (GitHub) e Ver demo — some inteiro se o projeto
-            não tem nenhum link, para não sobrar um vão no rodapé do card. */}
+      {/* Ações: some inteiro quando o projeto não tem nenhum link. As colunas
+          seguem a quantidade de links — com dois fica meio a meio, com um só
+          a linha é inteira (senão a metade direita fica vazia). */}
+      {(project.github || project.demo) && (
         <div
-          className={`mt-auto flex flex-wrap gap-3 ${
-            project.github || project.demo ? "pt-6" : ""
+          className={`mt-auto grid grid-cols-1 border-t-4 border-ink ${
+            project.github && project.demo ? "sm:grid-cols-2" : ""
           }`}
         >
           {project.github && (
@@ -128,10 +73,13 @@ export default function ProjectCard({ project }: { project: Project }) {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="sheen inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-ink-950 transition-transform hover:scale-[1.04] active:scale-95"
+              className="label flex items-center justify-between gap-2 px-5 py-4 transition-colors duration-100 hover:bg-ink hover:text-bone"
             >
-              <Github className="h-4 w-4" />
-              Código
+              <span className="inline-flex items-center gap-2">
+                <Github className="h-4 w-4" />
+                Código
+              </span>
+              <ArrowUpRight className="h-4 w-4" />
             </a>
           )}
           {project.demo && (
@@ -139,26 +87,14 @@ export default function ProjectCard({ project }: { project: Project }) {
               href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/btn inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/5"
+              className="label flex items-center justify-between gap-2 border-t-4 border-ink px-5 py-4 transition-colors duration-100 hover:bg-ink hover:text-bone sm:border-l-4 sm:border-t-0"
             >
               Ver demo
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+              <ArrowUpRight className="h-4 w-4" />
             </a>
           )}
         </div>
-      </div>
-
-      {/* Brilho que segue o cursor */}
-      <motion.div
-        style={{ background: glow }}
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-      />
-
-      {/* Borda que acende na cor do projeto no hover */}
-      <div
-        style={{ background: project.gradient }}
-        className="gradient-border pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-70"
-      />
-    </motion.div>
+      )}
+    </article>
   );
 }

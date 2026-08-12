@@ -31,42 +31,40 @@ export default function Projects() {
   );
 
   return (
-    <section id="projetos" className="relative py-28 sm:py-36">
+    <section id="projetos" className="border-b-4 border-ink py-24 sm:py-32">
       <div className="container-x">
         <SectionHeading
           index="01"
           eyebrow="Mural"
           title="Trabalhos selecionados"
-          description="Filtre por tipo, passe o mouse nos cards e abra o que chamar sua atenção."
+          description="Filtre por tipo e abra o que chamar sua atenção."
         />
 
-        {/* Filtros de categoria */}
-        <Reveal delay={0.1}>
-          <div className="mt-10 flex flex-wrap gap-2">
+        {/* Filtros — blocos com borda, não pílulas */}
+        <Reveal delay={0.05}>
+          <div className="mt-12 flex flex-wrap gap-2">
             {categories.map((cat) => (
               <button
                 key={cat.name}
                 onClick={() => setActive(cat.name)}
                 aria-pressed={active === cat.name}
-                className={`relative rounded-full px-4 py-2 text-sm transition-colors ${
-                  active === cat.name
-                    ? "text-ink-950"
-                    : "text-white/60 hover:text-white"
+                className={`label relative border-3 border-ink px-4 py-2.5 transition-colors duration-100 ${
+                  active === cat.name ? "text-bone" : "text-ink hover:bg-peach"
                 }`}
               >
                 {active === cat.name && (
+                  // Bloco sólido que desliza entre os filtros
                   <motion.span
-                    layoutId="filter-pill"
-                    className="absolute inset-0 rounded-full bg-white"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    layoutId="filter-block"
+                    className="absolute inset-0 bg-ink"
+                    transition={{ type: "spring", stiffness: 500, damping: 40 }}
                   />
                 )}
-                <span className="relative z-10 flex items-center gap-1.5">
+                <span className="relative z-10 flex items-center gap-2">
                   {cat.name}
-                  {/* A contagem deixa claro quantos projetos há em cada filtro */}
                   <span
                     className={
-                      active === cat.name ? "text-ink-950/45" : "text-white/30"
+                      active === cat.name ? "text-ember" : "text-rust"
                     }
                   >
                     {cat.count}
@@ -80,27 +78,27 @@ export default function Projects() {
         {/* Grade do mural */}
         <motion.div
           layout
-          className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2"
+          className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((project, i) => (
               <motion.div
                 key={project.id}
                 layout
-                initial={{ opacity: 0, y: 32, scale: 0.96, filter: "blur(6px)" }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                  scale: 1,
-                  filter: "blur(0px)",
-                }}
-                exit={{ opacity: 0, scale: 0.94, filter: "blur(4px)" }}
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 12 }}
                 viewport={{ once: true, margin: "-60px" }}
                 // Cards da mesma linha entram em cascata (esquerda → direita).
-                transition={{ duration: 0.65, delay: (i % 2) * 0.1, ease: EASE }}
+                transition={{ duration: 0.45, delay: (i % 2) * 0.08, ease: EASE }}
                 className={project.featured ? "md:col-span-2" : ""}
               >
-                <ProjectCard project={project} />
+                {/* O número do card vem da posição na lista completa, para não
+                    mudar quando um filtro é aplicado. */}
+                <ProjectCard
+                  project={project}
+                  index={projects.findIndex((p) => p.id === project.id)}
+                />
               </motion.div>
             ))}
           </AnimatePresence>

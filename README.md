@@ -1,9 +1,9 @@
 # Mural de Projetos — Landing Page
 
-Landing page de portfólio com design inspirado na Apple e interações refinadas
-(scroll suave, parallax, reveal, cards com tilt 3D e filtros animados).
-Construída com **Next.js + React + TailwindCSS + Framer Motion**, publicada
-como site estático no **GitHub Pages**.
+Landing page de portfólio em **estilo brutalista**: bordas grossas, sombras
+duras sem desfoque, cores chapadas e tipografia display. Construída com
+**Next.js + React + TailwindCSS + Framer Motion**, publicada como site
+estático no **GitHub Pages**.
 
 🔗 **No ar:** <https://massayuki2213.github.io/landingpage/>
 
@@ -11,18 +11,35 @@ como site estático no **GitHub Pages**.
 
 ## ✨ Destaques
 
-- **Scroll suave** (Lenis) estilo keynote da Apple
+- **Scroll suave** (Lenis), com movimento seco — sem desfoque em nenhuma entrada
 - **Barra de progresso** no topo mostrando o quanto já foi rolado
-- **Hero com aurora** animada e parallax no scroll
-- **Mural de projetos** com cards 3D que seguem o mouse (tilt + brilho),
-  capa com parallax e entrada em cascata conforme você rola
-- **Filtros por categoria** com contagem e transição de pílula animada
+- **Hero** em duas colunas, com grid de números e contadores animados
+- **Mural de projetos** com faixa de cor chapada, cascata de entrada e
+  cards que "afundam" na própria sombra no hover
+- **Filtros por categoria** com contagem e bloco sólido que desliza
 - **Seções numeradas** (01 → 03) e menu que destaca a seção atual
 - **Seção "Como funciona"** com trilho que se preenche no scroll
-- **Scroll reveal** em cascata, título palavra a palavra e contadores animados
 - **Faixa de tecnologias** que acelera e inverte conforme o scroll
-- **Responsivo**, modo escuro nativo e respeito a `prefers-reduced-motion`
+- **Responsivo** e respeito a `prefers-reduced-motion`
 - **Site estático** → sem servidor, sem custo, deploy automático a cada push
+
+### Paleta
+
+| Token | Cor | Uso |
+| ----- | --- | --- |
+| `bone` | `#f5ead8` | fundo principal |
+| `sand` | `#ebddc5` | fundo de seção alternada |
+| `ink` | `#201e1d` | texto e todas as bordas |
+| `clay` | `#c67139` | acento terracota |
+| `rust` | `#8c491a` | acento escuro / hover |
+| `moss` | `#7a8a5e` | verde de apoio |
+
+Tipografia: **Caprasimo** (títulos) e **Figtree** (corpo), carregadas por
+`next/font` — baixadas no build e servidas junto com o site, sem chamada ao
+Google em runtime.
+
+> O `borderRadius` está zerado no nível do tema em `tailwind.config.ts`: mesmo
+> que um `rounded-*` escape para o código, ele renderiza quadrado.
 
 ---
 
@@ -34,8 +51,6 @@ npm run dev
 ```
 
 Acesse <http://localhost:3000>.
-
-Build de produção:
 
 Build de produção (gera a pasta `out/` com o site estático):
 
@@ -100,7 +115,7 @@ precisar tocar nos componentes:
 | Arquivo              | O que controla                                           |
 | -------------------- | -------------------------------------------------------- |
 | `data/site.ts`       | Nome, cargo, textos do hero, chips de serviços, passos do processo, contato, redes, estatísticas, stack |
-| `data/projects.ts`   | Os projetos do mural (título, descrição, tags, capa, link)       |
+| `data/projects.ts`   | Os projetos do mural (título, descrição, tags, cor da faixa, impacto, links) |
 
 ### Ajustar a seção "Como funciona"
 
@@ -134,7 +149,9 @@ Abra `data/projects.ts` e acrescente um item à lista:
   category: "Web",                 // vira um filtro automaticamente
   year: "2026",
   tags: ["Next.js", "Postgres"],
-  gradient: "linear-gradient(135deg, #5e5ce6, #ff375f)", // capa
+  color: "#c67139",                // faixa do topo do card (use a paleta)
+  textColor: "#f5ead8",            // texto sobre essa faixa
+  impacto: "de 2h para 10min por pedido", // opcional: resultado concreto
   github: "https://github.com/voce/meu-projeto", // botão "Código" (opcional)
   demo: "https://meu-projeto.com",  // botão "Ver demo" (opcional)
   featured: true,                  // opcional: ocupa 2 colunas
@@ -142,10 +159,14 @@ Abra `data/projects.ts` e acrescente um item à lista:
 ```
 
 > Cada card mostra os botões **"Código"** e **"Ver demo"** apenas quando o
-> respectivo link (`github` / `demo`) existe. Omita o campo se não tiver.
+> respectivo link (`github` / `demo`) existe — e a barra de ações some inteira
+> se não houver nenhum.
 >
-> A capa (`gradient`) aceita **qualquer valor CSS de background** — um
-> `linear-gradient`, uma cor sólida ou `url(...)` de uma imagem em `public/`.
+> O bloco de **`impacto`** (com a barra terracota à esquerda) só aparece quando
+> o campo existe. É o que dá peso ao card: prefira número a adjetivo.
+>
+> O número do card (01, 02, …) vem da posição na lista e não muda quando um
+> filtro é aplicado.
 
 ### Contato
 
@@ -160,8 +181,13 @@ rode Node (Vercel, Netlify, Render) ou plugar um serviço de formulário externo
 
 ### Ajustar cores e animações
 
-- Paleta e keyframes ficam em `tailwind.config.ts`
-- Estilos globais e utilitários (`.glass`, `.text-gradient`) em `app/globals.css`
+- Paleta, sombras duras e `borderRadius` zerado ficam em `tailwind.config.ts`
+- Utilitários do estilo em `app/globals.css`:
+  - `.brut` / `.brut-sm` — borda grossa + sombra dura
+  - `.mark` — bloco de cor sólida atrás de uma palavra
+  - `.label` — rótulo em caixa alta com espaçamento largo
+  - `.press` — o "afundar" na própria sombra no hover
+- A curva de saída das animações é a constante `EASE` em `components/Reveal.tsx`
 
 ---
 
@@ -176,12 +202,13 @@ app/
 components/
   Navbar.tsx        # menu fixo + destaque da seção atual
   ScrollProgress.tsx# barra de progresso no topo
-  Hero.tsx          # aurora, parallax e chips de serviços
+  Hero.tsx          # título, grid de números e chips de serviços
   Marquee.tsx       # faixa de tecnologias reativa ao scroll
   Projects.tsx      # mural + filtros
-  ProjectCard.tsx   # card com tilt 3D e capa em parallax
+  ProjectCard.tsx   # card com faixa de cor e sombra dura
   Process.tsx       # "Como funciona" com trilho animado
-  About.tsx         # bio + contadores
+  About.tsx         # bio + ferramentas
+  Counter.tsx       # contagem animada dos números
   SectionHeading.tsx# cabeçalho numerado reaproveitado nas seções
   Reveal.tsx        # scroll reveal (Reveal, Stagger, StaggerItem)
   RevealWords.tsx   # revelação palavra a palavra
@@ -192,9 +219,9 @@ data/
   site.ts           # textos e config do site
   projects.ts       # projetos do mural
 nginx/
-  nginx.conf        # configuração do reverse proxy
-Dockerfile          # build multi-stage (standalone)
-docker-compose.yml  # orquestração web + nginx
+  nginx.conf        # serve os estáticos de out/
+Dockerfile          # build estático + nginx
+docker-compose.yml  # sobe o nginx com o site
 ```
 
 ---

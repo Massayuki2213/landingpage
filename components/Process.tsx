@@ -23,10 +23,7 @@ export default function Process() {
   });
 
   return (
-    <section id="processo" className="relative py-28 sm:py-36">
-      {/* Brilho de fundo bem sutil */}
-      <div className="pointer-events-none absolute left-1/2 top-1/3 -z-10 h-[26rem] w-[26rem] -translate-x-1/2 rounded-full bg-accent-blue/10 blur-[150px]" />
-
+    <section id="processo" className="border-b-4 border-ink py-24 sm:py-32">
       <div className="container-x">
         <SectionHeading
           index="02"
@@ -37,40 +34,40 @@ export default function Process() {
 
         <div ref={ref} className="relative mt-16">
           {/* Trilho vertical (mobile) */}
-          <div className="absolute bottom-8 left-7 top-8 w-px bg-white/10 md:hidden">
+          <div className="absolute bottom-8 left-7 top-8 w-1 bg-ink/15 md:hidden">
             <motion.div
               style={{ scaleY: progress }}
-              className="h-full w-full origin-top bg-gradient-to-b from-accent-blue via-accent-indigo to-accent-purple"
+              className="h-full w-full origin-top bg-clay"
             />
           </div>
 
           {/* Trilho horizontal (desktop) */}
-          <div className="absolute inset-x-0 top-7 hidden h-px bg-white/10 md:block">
+          <div className="absolute inset-x-0 top-7 hidden h-1 bg-ink/15 md:block">
             <motion.div
               style={{ scaleX: progress }}
-              className="h-full w-full origin-left bg-gradient-to-r from-accent-blue via-accent-indigo to-accent-purple"
+              className="h-full w-full origin-left bg-clay"
             />
           </div>
 
-          <Stagger className="grid gap-12 md:grid-cols-3 md:gap-10" gap={0.14}>
+          <Stagger className="grid gap-12 md:grid-cols-3 md:gap-10" gap={0.1}>
             {site.process.map((step, i) => (
               <StaggerItem key={step.title}>
                 <div className="flex gap-6 md:block">
-                  {/* Número — o fundo sólido "corta" o trilho por baixo */}
-                  <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/10 bg-ink-900 font-mono text-sm text-white/80">
+                  {/* Número em bloco sólido — o fundo opaco corta o trilho */}
+                  <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center border-4 border-ink bg-ink font-heading text-lg text-bone">
                     {String(i + 1).padStart(2, "0")}
                   </div>
 
-                  <div className="pt-2 md:mt-7 md:pt-0">
+                  <div className="pt-1 md:mt-7 md:pt-0">
                     <div className="flex flex-wrap items-center gap-3">
-                      <h3 className="text-xl font-semibold tracking-tight text-white">
+                      <h3 className="font-heading text-2xl leading-none">
                         {step.title}
                       </h3>
-                      <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/50">
+                      <span className="label border-3 border-ink bg-sand px-2.5 py-1">
                         {step.duration}
                       </span>
                     </div>
-                    <p className="mt-3 max-w-sm leading-relaxed text-white/55">
+                    <p className="mt-4 max-w-sm text-[15px] leading-[1.55]">
                       {step.description}
                     </p>
                   </div>
