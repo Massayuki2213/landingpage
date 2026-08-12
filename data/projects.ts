@@ -84,4 +84,21 @@ export const projects: Project[] = [
     // github: "https://github.com/Massayuki2213/..." (confirmar URL)
     // ferramenta de linha de comando — sem demo pública
   },
+  {
+    id: "hermes-oficina",
+    title: "Hermes",
+    subtitle: "Sistema de gestão para oficina mecânica",
+    description:
+      "Monorepo com app desktop e API própria, cobrindo a operação inteira da oficina: clientes e carros, orçamentos, ordens de serviço, agenda de box, estoque de peças, compras e fornecedores, caixa, contas e relatórios. Acesso por perfil (dono, atendente, mecânico).",
+    category: "Desktop",
+    year: "2026",
+    tags: ["Electron", "React", "Fastify", "Prisma", "PostgreSQL", "Redis"],
+    color: "#201e1d",
+    textColor: "#f5ead8",
+    // impacto: "preencher (ex.: tempo de emissão de uma OS, peças
+    // localizadas sem planilha, fechamento de caixa)",
+    github: "https://github.com/Massayuki2213/oficina-sistema",
+    // sem demo pública — é aplicação desktop
+    featured: true,
+  },
 ];

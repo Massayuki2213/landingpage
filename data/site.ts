@@ -3,6 +3,8 @@
 //  Edite estes valores para personalizar nome, textos e contato.
 // =============================================================
 
+import { projects } from "./projects";
+
 export const site = {
   name: "Massayuki",
   role: "Desenvolvedor & Designer de Produto",
@@ -18,11 +20,15 @@ export const site = {
     { label: "LinkedIn", href: "https://linkedin.com" },
     { label: "Twitter / X", href: "https://x.com" },
   ],
-  // Estatísticas exibidas na seção "Sobre".
+  // Números exibidos no grid do hero.
+  //
+  // Mantenha honesto: quem lê confere. O terceiro item é contado
+  // automaticamente a partir de data/projects.ts, então ele nunca
+  // fica defasado quando você adiciona ou tira um projeto.
   stats: [
-    { value: 42, suffix: "+", label: "Projetos entregues" },
-    { value: 8, suffix: " anos", label: "De experiência" },
-    { value: 19, suffix: "", label: "Clientes felizes" },
+    { value: 2, suffix: " anos", label: "De experiência" },
+    { value: 5, suffix: "", label: "Clientes atendidos" },
+    { value: projects.length, suffix: "", label: "Projetos no mural" },
     { value: 100, suffix: "%", label: "Feito com cuidado" },
   ],
   // Chips logo abaixo do subtítulo do hero — o que você faz, em poucas palavras.
