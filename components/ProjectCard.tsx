@@ -116,8 +116,13 @@ export default function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
 
-        {/* Ações: Código (GitHub) e Ver demo */}
-        <div className="mt-auto flex flex-wrap gap-3 pt-6">
+        {/* Ações: Código (GitHub) e Ver demo — some inteiro se o projeto
+            não tem nenhum link, para não sobrar um vão no rodapé do card. */}
+        <div
+          className={`mt-auto flex flex-wrap gap-3 ${
+            project.github || project.demo ? "pt-6" : ""
+          }`}
+        >
           {project.github && (
             <a
               href={project.github}

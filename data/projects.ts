@@ -1,5 +1,5 @@
 // =============================================================
-//  SEUS PROJETOS (placeholders editáveis)
+//  SEUS PROJETOS
 //
 //  Para adicionar/editar um projeto, basta alterar esta lista.
 //  - category: usada nos filtros do mural (qualquer texto serve).
@@ -68,85 +68,5 @@ export const projects: Project[] = [
     gradient: "linear-gradient(135deg, #d97757 0%, #ff9f0a 100%)",
     // github: "https://github.com/Massayuki2213/..." (confirmar URL)
     // ferramenta de linha de comando — sem demo pública
-  },
-  {
-    id: "aurora",
-    title: "Aurora",
-    subtitle: "Plataforma de analytics em tempo real",
-    description:
-      "Dashboard que transforma milhões de eventos em insights claros, com visualizações fluidas e foco total em performance.",
-    category: "Web",
-    year: "2025",
-    tags: ["Next.js", "WebSockets", "D3"],
-    gradient: "linear-gradient(135deg, #5e5ce6 0%, #bf5af2 55%, #ff375f 100%)",
-    github: "https://github.com/seu-usuario/aurora",
-    demo: "https://aurora.exemplo.com",
-    featured: true,
-  },
-  {
-    id: "halo",
-    title: "Halo",
-    subtitle: "App de meditação e foco",
-    description:
-      "Experiência mobile minimalista com áudio espacial e rituais diários para acalmar a mente.",
-    category: "Mobile",
-    year: "2025",
-    tags: ["React Native", "Audio", "Design"],
-    gradient: "linear-gradient(135deg, #0a84ff 0%, #5e5ce6 100%)",
-    github: "https://github.com/seu-usuario/halo",
-    demo: "https://halo.exemplo.com",
-  },
-  {
-    id: "nimbus",
-    title: "Nimbus",
-    subtitle: "Assistente de escrita com IA",
-    description:
-      "Copiloto que entende contexto e ajuda a escrever melhor, mais rápido — com sugestões em streaming.",
-    category: "IA",
-    year: "2024",
-    tags: ["LLM", "Python", "RAG"],
-    gradient: "linear-gradient(135deg, #ff9f0a 0%, #ff375f 100%)",
-    github: "https://github.com/seu-usuario/nimbus",
-    // sem demo — o card mostra só o botão "Código"
-  },
-  {
-    id: "atlas",
-    title: "Atlas",
-    subtitle: "Sistema de design open-source",
-    description:
-      "Biblioteca de componentes acessíveis e temáveis, adotada por mais de uma dúzia de produtos.",
-    category: "Design",
-    year: "2024",
-    tags: ["React", "A11y", "Tokens"],
-    gradient: "linear-gradient(135deg, #30d158 0%, #0a84ff 100%)",
-    github: "https://github.com/seu-usuario/atlas",
-    demo: "https://atlas.exemplo.com",
-  },
-  {
-    id: "pulse",
-    title: "Pulse",
-    subtitle: "Monitoramento de infraestrutura",
-    description:
-      "Orquestração de containers com observabilidade integrada e alertas inteligentes em tempo real.",
-    category: "Web",
-    year: "2023",
-    tags: ["Docker", "Go", "Grafana"],
-    github: "https://github.com/seu-usuario/pulse",
-    gradient: "linear-gradient(135deg, #64d2ff 0%, #5e5ce6 100%)",
-    demo: "https://pulse.exemplo.com",
-  },
-  {
-    id: "vesper",
-    title: "Vesper",
-    subtitle: "E-commerce headless premium",
-    description:
-      "Loja ultrarrápida com checkout em um toque, animações suaves e arquitetura headless escalável.",
-    category: "Web",
-    year: "2023",
-    tags: ["Commerce", "Edge", "Stripe"],
-    gradient: "linear-gradient(135deg, #bf5af2 0%, #0a84ff 100%)",
-    github: "https://github.com/seu-usuario/vesper",
-    demo: "https://vesper.exemplo.com",
-    featured: true,
   },
 ];
