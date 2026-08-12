@@ -58,22 +58,20 @@ export default function Marquee() {
   });
 
   return (
-    <div className="relative overflow-hidden border-y border-white/5 py-6">
-      {/* Máscaras laterais para o fade */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-ink-950 to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-ink-950 to-transparent" />
-
+    // Banda invertida: fundo tinta, texto creme. Sem máscara de fade nas
+    // pontas — o corte seco na borda é parte do estilo.
+    <div className="relative overflow-hidden border-y-4 border-ink bg-ink py-3 text-bone">
       <motion.div
         style={{ x }}
-        className="flex w-max items-center gap-8 will-change-transform"
+        className="flex w-max items-center gap-6 will-change-transform"
       >
         {items.map((tech, i) => (
           <span
             key={`${tech}-${i}`}
-            className="flex items-center gap-8 whitespace-nowrap text-lg font-medium text-white/30"
+            className="flex items-center gap-6 whitespace-nowrap font-heading text-xl uppercase"
           >
             {tech}
-            <span className="h-1 w-1 rounded-full bg-accent-purple/40" />
+            <span className="text-clay">·</span>
           </span>
         ))}
       </motion.div>

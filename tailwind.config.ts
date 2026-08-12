@@ -7,70 +7,74 @@ const config: Config = {
     "./data/**/*.{ts,tsx}",
   ],
   theme: {
+    /*
+     * Brutalismo não tem canto arredondado. Sobrescrevendo a escala inteira
+     * (fora do `extend`), todo `rounded-*` que já existe no código passa a
+     * render 0 — inclusive os 29 `rounded-full` das pílulas — sem precisar
+     * editar cada chamada. As classes viram ruído e saem aos poucos.
+     */
+    borderRadius: {
+      none: "0",
+      DEFAULT: "0",
+      sm: "0",
+      md: "0",
+      lg: "0",
+      xl: "0",
+      "2xl": "0",
+      "3xl": "0",
+      full: "0",
+    },
     extend: {
       fontFamily: {
-        sans: [
-          "-apple-system",
-          "BlinkMacSystemFont",
-          '"SF Pro Display"',
-          '"SF Pro Text"',
-          '"Segoe UI"',
-          "Roboto",
-          "Helvetica",
-          "Arial",
-          "sans-serif",
-        ],
+        // Injetadas por next/font no layout (self-hosted no build).
+        sans: ["var(--font-body)", "system-ui", "sans-serif"],
+        heading: ["var(--font-heading)", "system-ui", "sans-serif"],
       },
       colors: {
+        bone: "#f5ead8", // fundo principal (creme)
+        sand: "#ebddc5", // fundo de seção alternada
+        clay: "#c67139", // acento terracota
+        rust: "#8c491a", // terracota escuro (hover)
+        moss: "#7a8a5e", // verde oliva
+        peach: "#ffe1d0", // hover claro
+        sage: "#ccdbb2", // verde claro sobre fundo escuro
+        ember: "#f6a06b", // laranja claro sobre fundo escuro
+        slate: "#645c50", // divisória sobre fundo escuro
+
         ink: {
-          950: "#050507",
-          900: "#0a0a0f",
-          800: "#111118",
-          700: "#1a1a24",
+          DEFAULT: "#201e1d", // tinta e bordas
+          // Aliases temporários: os componentes ainda não migrados usam
+          // bg-ink-900/800 etc. Apontam todos para a tinta nova para o site
+          // não quebrar no meio da migração. Somem na última fase.
+          950: "#201e1d",
+          900: "#201e1d",
+          800: "#201e1d",
+          700: "#201e1d",
         },
-        accent: {
-          blue: "#0a84ff",
-          indigo: "#5e5ce6",
-          purple: "#bf5af2",
-          pink: "#ff375f",
-        },
+      },
+      borderWidth: {
+        3: "3px",
+      },
+      boxShadow: {
+        // Sombras duras, sem blur — a assinatura do estilo.
+        "brut-sm": "4px 4px 0 #201e1d",
+        brut: "6px 6px 0 #201e1d",
+        "brut-lg": "10px 10px 0 #201e1d",
+        "brut-xl": "14px 14px 0 #201e1d",
+        "brut-clay": "6px 6px 0 #c67139",
+        "brut-clay-lg": "8px 8px 0 #c67139",
       },
       maxWidth: {
         content: "1180px",
       },
       keyframes: {
-        "aurora-1": {
-          "0%, 100%": { transform: "translate(0px, 0px) scale(1)" },
-          "50%": { transform: "translate(60px, -40px) scale(1.15)" },
-        },
-        "aurora-2": {
-          "0%, 100%": { transform: "translate(0px, 0px) scale(1.1)" },
-          "50%": { transform: "translate(-50px, 50px) scale(0.95)" },
-        },
-        "aurora-3": {
-          "0%, 100%": { transform: "translate(0px, 0px) scale(1)" },
-          "50%": { transform: "translate(40px, 60px) scale(1.2)" },
-        },
         marquee: {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
         },
-        "gradient-pan": {
-          "0%, 100%": { backgroundPosition: "0% 50%" },
-          "50%": { backgroundPosition: "100% 50%" },
-        },
-        "fade-in": {
-          from: { opacity: "0" },
-          to: { opacity: "1" },
-        },
       },
       animation: {
-        "aurora-1": "aurora-1 18s ease-in-out infinite",
-        "aurora-2": "aurora-2 22s ease-in-out infinite",
-        "aurora-3": "aurora-3 26s ease-in-out infinite",
         marquee: "marquee 40s linear infinite",
-        "gradient-pan": "gradient-pan 8s ease infinite",
-        "fade-in": "fade-in 1s ease forwards",
       },
     },
   },

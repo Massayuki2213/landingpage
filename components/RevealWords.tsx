@@ -55,14 +55,12 @@ export default function RevealWords({
           className="inline-block overflow-hidden pb-[0.3em] -mb-[0.3em]"
         >
           <motion.span
-            // `text-gradient` usa background-clip:text — o glifo é pintado
-            // com o fundo do elemento, então tudo que passa da caixa (as
-            // descidas) fica transparente. O padding estende a caixa do
-            // fundo e a margem negativa devolve o espaço no layout.
+            // `.mark` é um bloco de cor sólida atrás da palavra. Como o texto
+            // não é mais pintado por background-clip, as descidas (g, p, y)
+            // aparecem normalmente e não precisam de compensação aqui — só
+            // o wrapper acima é que ainda precisa, por causa do recorte.
             className={`inline-block ${
-              marked.includes(clean(word))
-                ? "text-gradient pb-[0.25em] -mb-[0.25em]"
-                : ""
+              marked.includes(clean(word)) ? "mark" : ""
             }`}
             variants={{
               // 140% (e não 110%) para a palavra começar abaixo do padding extra.

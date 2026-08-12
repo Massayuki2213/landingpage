@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 * {
@@ -30,32 +30,32 @@ html.lenis body {
 }
 
 body {
-  background-color: #050507;
-  color: #f5f5f7;
+  background-color: #f5ead8;
+  color: #201e1d;
   font-family: theme("fontFamily.sans");
   overflow-x: hidden;
 }
 
-/* Seleção de texto com tom Apple */
+/* Seleção de texto no acento terracota */
 ::selection {
-  background: rgba(94, 92, 230, 0.35);
-  color: #ffffff;
+  background: #c67139;
+  color: #f5ead8;
 }
 
-/* Scrollbar discreta */
+/* Scrollbar quadrada, com a mesma tinta das bordas */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 14px;
 }
 ::-webkit-scrollbar-track {
-  background: #050507;
+  background: #f5ead8;
+  border-left: 3px solid #201e1d;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2a34;
-  border-radius: 999px;
-  border: 2px solid #050507;
+  background: #201e1d;
+  border-left: 3px solid #201e1d;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a3a46;
+  background: #8c491a;
 }
 
 @layer components {
@@ -64,81 +64,57 @@ body {
     @apply mx-auto w-full max-w-content px-6 sm:px-8;
   }
 
-  /* Texto com gradiente animado (estilo keynote) */
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(
-      110deg,
-      #f5f5f7 0%,
-      #a9a9f5 35%,
-      #d6a8ff 60%,
-      #f5f5f7 100%
-    );
-    background-size: 200% auto;
-    @apply animate-gradient-pan;
-  }
-
-  /* Vidro fosco (glassmorphism) */
-  .glass {
-    @apply border border-white/10 bg-white/5 backdrop-blur-xl;
-  }
-
-  /* Brilho de borda sutil nos cards */
-  .ring-soft {
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-      0 20px 60px -20px rgba(0, 0, 0, 0.6);
-  }
-
   /*
-   * Transforma um fundo (cor ou gradiente) em apenas a BORDA do elemento.
-   * O truque: duas máscaras — uma na content-box, outra na border-box —
-   * combinadas com "exclude", deixando só a moldura de 1px visível.
+   * Bloco brutalista: borda grossa + sombra dura deslocada.
+   * Substitui o antigo `.glass` (vidro fosco), que era o oposto disto.
    */
-  .gradient-border {
-    padding: 1px;
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    mask-composite: exclude;
+  .brut {
+    @apply border-4 border-ink bg-bone shadow-brut-lg;
   }
 
-  /* Reflexo de luz que cruza o botão no hover */
-  .sheen {
-    position: relative;
-    overflow: hidden;
-  }
-  .sheen::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    transform: translateX(-120%);
-    background: linear-gradient(
-      100deg,
-      transparent 30%,
-      rgba(255, 255, 255, 0.55) 50%,
-      transparent 70%
-    );
-    transition: transform 0.7s ease;
-  }
-  .sheen:hover::after {
-    transform: translateX(120%);
+  /* Variante menor, para chips e botões */
+  .brut-sm {
+    @apply border-3 border-ink bg-bone shadow-brut-sm;
   }
 
   /*
-   * Grão de filme por cima de tudo: tira o "liso demais" dos gradientes
-   * e disfarça o banding dos blurs grandes da aurora.
+   * Marca-texto: bloco de cor sólida atrás da palavra, com sombra dura.
+   * Substitui o antigo `.text-gradient`.
+   */
+  .mark {
+    @apply inline-block bg-clay px-3 text-bone shadow-brut;
+  }
+
+  /* Rótulo em caixa alta — o texto de apoio do estilo */
+  .label {
+    @apply text-xs font-bold uppercase tracking-[0.14em];
+  }
+
+  /*
+   * Botão que "afunda": no hover ele desliza para dentro da própria
+   * sombra, em vez de escalar suavemente. Movimento seco, sem easing macio.
+   */
+  .press {
+    @apply transition-[transform,box-shadow] duration-100;
+  }
+  .press:hover {
+    @apply translate-x-[3px] translate-y-[3px] shadow-none;
+  }
+  .press:active {
+    @apply translate-x-[5px] translate-y-[5px];
+  }
+
+  /*
+   * Grão: no fundo creme lê como textura de papel, tirando o
+   * "digital demais" das áreas de cor chapada.
    */
   .grain {
     position: fixed;
     inset: 0;
     z-index: 100;
     pointer-events: none;
-    opacity: 0.035;
+    opacity: 0.055;
+    mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }

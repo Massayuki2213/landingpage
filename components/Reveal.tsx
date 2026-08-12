@@ -3,8 +3,11 @@
 import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 
-/** Curva de saída usada em todas as animações do site (estilo keynote). */
-export const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+/**
+ * Curva de saída do site. No brutalismo o movimento é seco: acelera forte
+ * e para, sem o "flutuar" longo da curva anterior ([0.22, 1, 0.36, 1]).
+ */
+export const EASE: [number, number, number, number] = [0.2, 0.9, 0.3, 1];
 
 /** Margem de disparo: a animação começa um pouco antes de entrar na tela. */
 const VIEWPORT = { once: true, margin: "-80px" } as const;
@@ -47,19 +50,18 @@ export default function Reveal({
   const offset = distance ?? y;
   const axis = AXIS[direction];
 
+  // Sem desfoque: brutalismo não borra. O elemento desliza e chega inteiro.
   const variants: Variants = {
     hidden: {
       opacity: 0,
       x: axis.x * offset,
       y: axis.y * offset,
-      filter: "blur(8px)",
     },
     visible: {
       opacity: 1,
       x: 0,
       y: 0,
-      filter: "blur(0px)",
-      transition: { duration: 0.8, delay, ease: EASE },
+      transition: { duration: 0.5, delay, ease: EASE },
     },
   };
 
@@ -125,12 +127,11 @@ export function StaggerItem({
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: distance, filter: "blur(6px)" },
+        hidden: { opacity: 0, y: distance },
         visible: {
           opacity: 1,
           y: 0,
-          filter: "blur(0px)",
-          transition: { duration: 0.7, ease: EASE },
+          transition: { duration: 0.45, ease: EASE },
         },
       }}
     >

@@ -17,6 +17,10 @@ next-env.d.ts
 *.pem
 Thumbs.db
 
+# referencia de design (export do builder visual) — consulta local, nao faz
+# parte do projeto: sao ~70KB de runtime de terceiro que nao rodam aqui
+/design/referencia/
+
 # debug
 npm-debug.log*
 yarn-debug.log*

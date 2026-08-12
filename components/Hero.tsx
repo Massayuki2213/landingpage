@@ -3,138 +3,136 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { site } from "@/data/site";
-import { ArrowDown, Spark } from "./icons";
+import { ArrowDown } from "./icons";
+import Counter from "./Counter";
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
+  const { scrollY } = useScroll();
+  // Parallax discreto: no brutalismo o movimento é comedido, não flutuante.
+  const contentY = useTransform(scrollY, [0, 600], [0, 60]);
 
-  // Parallax: o conteúdo sobe e some, os blobs se movem em ritmos diferentes.
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, 140]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-  const blobY1 = useTransform(scrollYProgress, [0, 1], [0, 220]);
-  const blobY2 = useTransform(scrollYProgress, [0, 1], [0, -160]);
+  const lines = site.heroTitle.split("\n");
 
   return (
     <section
       ref={ref}
       id="top"
-      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden"
+      className="border-b-4 border-ink pt-32 sm:pt-36"
     >
-      {/* Aurora de fundo */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
+      <div className="container-x pb-16 pt-8 sm:pb-20">
         <motion.div
-          style={{ y: blobY1 }}
-          className="animate-aurora-1 absolute -left-20 top-10 h-[42rem] w-[42rem] rounded-full bg-accent-indigo/30 blur-[120px]"
-        />
-        <motion.div
-          style={{ y: blobY2 }}
-          className="animate-aurora-2 absolute -right-24 top-1/4 h-[38rem] w-[38rem] rounded-full bg-accent-purple/25 blur-[130px]"
-        />
-        <div className="animate-aurora-3 absolute bottom-0 left-1/3 h-[34rem] w-[34rem] rounded-full bg-accent-blue/20 blur-[140px]" />
-        {/* Grade sutil + vinheta */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,#050507_100%)]" />
-      </div>
-
-      <motion.div
-        style={{ y: contentY, opacity: contentOpacity }}
-        className="container-x flex flex-col items-center text-center"
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="glass mb-8 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-white/70"
+          style={{ y: contentY }}
+          className="grid items-end gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16"
         >
-          <Spark className="h-3.5 w-3.5 text-accent-purple" />
-          {site.role}
-        </motion.div>
-
-        <h1 className="max-w-4xl text-balance text-5xl font-semibold leading-[1.02] tracking-tight sm:text-7xl md:text-8xl">
-          {site.heroTitle.split("\n").map((line, i) => (
-            <motion.span
-              key={i}
-              initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{
-                duration: 0.9,
-                delay: 0.15 + i * 0.12,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className={i === 1 ? "block text-gradient" : "block"}
-            >
-              {line}
-            </motion.span>
-          ))}
-        </h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="mt-7 max-w-xl text-balance text-base text-white/55 sm:text-lg"
-        >
-          {site.heroSubtitle}
-        </motion.p>
-
-        {/* O que eu faço — deixa claro logo de cara, sem precisar rolar */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-          {site.services.map((service, i) => (
-            <motion.span
-              key={service}
+          {/* Coluna do texto */}
+          <div>
+            <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.6 + i * 0.07 }}
-              className="glass rounded-full px-4 py-1.5 text-xs text-white/60"
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className="label inline-block border-3 border-ink bg-moss px-3 py-1.5 text-bone"
             >
-              {service}
-            </motion.span>
-          ))}
-        </div>
+              {site.role}
+            </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.9 }}
-          className="mt-10 flex flex-col items-center gap-3 sm:flex-row"
-        >
-          <a
-            href="#projetos"
-            className="sheen group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-medium text-ink-950 transition-transform hover:scale-[1.03] active:scale-95"
-          >
-            Ver o mural
-            <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-          </a>
-          <a
-            href={`mailto:${site.email}`}
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/5"
-          >
-            Entrar em contato
-          </a>
-        </motion.div>
-      </motion.div>
+            <h1 className="mt-6 font-heading text-[clamp(2.75rem,7.4vw,6.5rem)] leading-[0.95] tracking-tight">
+              {lines.map((line, i) => (
+                <motion.span
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: 0.08 + i * 0.08,
+                    ease: [0.2, 0.9, 0.3, 1],
+                  }}
+                  className="block"
+                >
+                  {/* A última linha ganha o marca-texto sólido, no lugar
+                      do antigo gradiente animado. */}
+                  {i === lines.length - 1 ? (
+                    <span className="mark">{line}</span>
+                  ) : (
+                    line
+                  )}
+                </motion.span>
+              ))}
+            </h1>
 
-      {/* Indicador de scroll */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4 }}
-        className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3"
-      >
-        <span className="text-[11px] uppercase tracking-[0.2em] text-white/30">
-          Role para ver
-        </span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-          className="flex h-9 w-5 items-start justify-center rounded-full border border-white/20 p-1.5"
-        >
-          <span className="h-1.5 w-1 rounded-full bg-white/60" />
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.3 }}
+              className="mt-8 max-w-[52ch] text-[19px] leading-[1.5]"
+            >
+              {site.heroSubtitle}
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.4 }}
+              className="mt-9 flex flex-wrap gap-4"
+            >
+              <a
+                href="#projetos"
+                className="press label inline-flex items-center gap-2 border-3 border-ink bg-ink px-6 py-4 text-bone shadow-brut-clay"
+              >
+                Ver o mural
+                <ArrowDown className="h-4 w-4" />
+              </a>
+              <a
+                href={`mailto:${site.email}`}
+                className="press label inline-flex items-center gap-2 border-3 border-ink bg-bone px-6 py-4 text-ink shadow-brut"
+              >
+                Entrar em contato
+              </a>
+            </motion.div>
+
+            {/* O que eu faço — blocos, não pílulas */}
+            <div className="mt-9 flex flex-wrap gap-2">
+              {site.services.map((service, i) => (
+                <motion.span
+                  key={service}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: 0.5 + i * 0.05 }}
+                  className="border-3 border-ink bg-sand px-3 py-1.5 text-xs font-bold"
+                >
+                  {service}
+                </motion.span>
+              ))}
+            </div>
+          </div>
+
+          {/* Grid de números — as divisórias são as próprias bordas, sem gap */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.25 }}
+            className="grid grid-cols-2 border-4 border-ink shadow-brut-lg"
+          >
+            {site.stats.map((stat, i) => {
+              // Xadrez de fundos, como no exemplo: creme, areia, oliva, creme.
+              const fills = ["bg-bone", "bg-sand", "bg-moss text-bone", "bg-bone"];
+              return (
+                <div
+                  key={stat.label}
+                  className={`p-6 ${fills[i % fills.length]} ${
+                    i % 2 === 0 ? "border-r-4 border-ink" : ""
+                  } ${i < 2 ? "border-b-4 border-ink" : ""}`}
+                >
+                  <div className="font-heading text-4xl leading-none sm:text-5xl">
+                    <Counter value={stat.value} suffix={stat.suffix} />
+                  </div>
+                  <div className="label mt-2">{stat.label}</div>
+                </div>
+              );
+            })}
+          </motion.div>
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }
